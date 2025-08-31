@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevBlog — Professional Showcase</title>
+
+  <!-- Google Fonts for a clean look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config with extended colors and dark mode setup
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            // New, professional color palette
+            darkPrimary: '#1a1a1a',
+            darkSecondary: '#2a2a2a',
+            darkText: '#f5f5f5',
+            darkMuted: '#a0a0a0',
+            lightPrimary: '#f9fafb',
+            lightSecondary: '#ffffff',
+            lightText: '#1f2937',
+            lightMuted: '#6b7280',
+            accent: '#3b82f6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS for a professional look and feel -->
+  <style>
+    /* Smooth transitions for theme changes */
+    body {
+      transition: background-color 0.3s, color 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+    .card {
+      transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Dark Mode Styling */
+    .dark body {
+      background-color: #0d0d0d;
+      color: #f5f5f5;
+    }
+    .dark .card {
+      background-color: #1a1a1a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .dark .card:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .dark .text-lightMuted {
+      color: #a0a0a0;
+    }
+
+    /* Light Mode Styling */
+    body {
+      background-color: #f0f4f8;
+      color: #1f2937;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+    }
+    .card:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transform: translateY(-5px);
+    }
+    .text-lightMuted {
+      color: #6b7280;
+    }
+    
+    /* General card and media styling */
+    .card .media img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+<body class="antialiased font-sans">
+  <!-- Navbar/Header -->
+  <header class="bg-white dark:bg-darkSecondary shadow-sm py-4">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <a href="#" class="text-2xl font-bold tracking-tight ml-[50px]">Blog Project</a>
+      <div class="flex items-center space-x-4">
+        <button id="dark-mode-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-darkPrimary transition">
+          <i class="fas fa-moon text-gray-700 dark:text-gray-300"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="mx-auto max-w-[1200px] px-4 py-8">
+    <section>
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8">
+        <div class="mb-4 md:mb-0">
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Featured Projects & Articles</h1>
+          <p class="mt-2 text-lightMuted max-w-2xl">A curated showcase of professional work, designed to inspire and inform. Discover insights, tutorials, and polished portfolios.</p>
+        </div>
+        <div class="relative w-full md:w-80">
+          <input type="text" id="global-search" placeholder="Search..." class="w-full px-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-accent dark:bg-darkPrimary dark:border-gray-700 dark:text-darkText">
+          <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-lightMuted"></i>
+        </div>
+      </div>
+      
+      <!-- Category Filters -->
+      <div id="category-chips" class="flex flex-wrap gap-2 mb-8">
+        <button class="px-4 py-2 rounded-full text-sm font-medium transition bg-accent text-white" data-category="all">All</button>
+        <button class="px-4 py-2 rounded-full text-sm font-medium transition bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600" data-category="development">Development</button>
+        <button class="px-4 py-2 rounded-full text-sm font-medium transition bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600" data-category="design">Design</button>
+        <button class="px-4 py-2 rounded-full text-sm font-medium transition bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600" data-category="technology">Technology</button>
+        <button class="px-4 py-2 rounded-full text-sm font-medium transition bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600" data-category="management">Management</button>
+      </div>
+    </section>
+
+    <!-- Blog Grid Container -->
+    <section id="blog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Blog 1 -->
+      <a href="blog-1.html" class="card shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-transform" data-category="development">
+        <img src="/images/image1.png" alt="Microservices" class="w-full h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/e5e7eb/4b5563?text=Image+Unavailable';" />
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center justify-between text-xs text-lightMuted dark:text-darkMuted mb-2">
+            <span class="font-semibold">DEVELOPMENT</span>
+            <span class="ml-auto">8 min read</span>
+          </div>
+          <h2 class="text-xl font-bold mb-2">Building Scalable Microservices with Node.js</h2>
+          <p class="text-sm text-lightMuted dark:text-darkMuted flex-grow">A deep dive into best practices for designing and deploying microservices using Node.js and a modular architecture. We explore communication patterns, service discovery, and containerization with Docker and Kubernetes.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-sm text-lightMuted dark:text-darkMuted">2023-10-25</span>
+            <button class="px-4 py-2 bg-accent text-white rounded-full text-sm font-semibold hover:bg-blue-600 transition">Read</button>
+          </div>
+        </div>
+      </a>
+      
+      <!-- Blog 2 -->
+      <a href="blog-2.html" class="card shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-transform" data-category="design">
+        <img src="/images/image2.png" alt="User-Centered Design" class="w-full h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/e5e7eb/4b5563?text=Image+Unavailable';" />
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center justify-between text-xs text-lightMuted dark:text-darkMuted mb-2">
+            <span class="font-semibold">DESIGN</span>
+            <span class="ml-auto">6 min read</span>
+          </div>
+          <h2 class="text-xl font-bold mb-2">The Art of User-Centered Design</h2>
+          <p class="text-sm text-lightMuted dark:text-darkMuted flex-grow">Learn how to place your users at the core of the design process to create products that are not only beautiful but also intuitive and highly effective.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-sm text-lightMuted dark:text-darkMuted">2023-10-20</span>
+            <button class="px-4 py-2 bg-accent text-white rounded-full text-sm font-semibold hover:bg-blue-600 transition">Read</button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Blog 3 -->
+      <a href="blog-3.html" class="card shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-transform" data-category="technology">
+        <img src="/images/image3.png" alt="Generative AI" class="w-full h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/e5e7eb/4b5563?text=Image+Unavailable';" />
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center justify-between text-xs text-lightMuted dark:text-darkMuted mb-2">
+            <span class="font-semibold">TECHNOLOGY</span>
+            <span class="ml-auto">9 min read</span>
+          </div>
+          <h2 class="text-xl font-bold mb-2">Introduction to Generative AI</h2>
+          <p class="text-sm text-lightMuted dark:text-darkMuted flex-grow">An overview of the rapidly evolving field of generative AI, its core concepts, and its potential impact on various industries. We'll look at models like GANs and Diffusion Models.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-sm text-lightMuted dark:text-darkMuted">2023-10-15</span>
+            <button class="px-4 py-2 bg-accent text-white rounded-full text-sm font-semibold hover:bg-blue-600 transition">Read</button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Blog 4 -->
+      <a href="blog-4.html" class="card shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-transform" data-category="technology">
+        <img src="/images/image4.png" alt="Cloud Computing" class="w-full h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/e5e7eb/4b5563?text=Image+Unavailable';" />
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center justify-between text-xs text-lightMuted dark:text-darkMuted mb-2">
+            <span class="font-semibold">TECHNOLOGY</span>
+            <span class="ml-auto">7 min read</span>
+          </div>
+          <h2 class="text-xl font-bold mb-2">The Future of Cloud Computing</h2>
+          <p class="text-sm text-lightMuted dark:text-darkMuted flex-grow">Explore emerging trends in cloud computing, including serverless architecture, edge computing, and multi-cloud strategies, and their implications for modern businesses.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-sm text-lightMuted dark:text-darkMuted">2023-10-10</span>
+            <button class="px-4 py-2 bg-accent text-white rounded-full text-sm font-semibold hover:bg-blue-600 transition">Read</button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Blog 5 -->
+      <a href="blog-5.html" class="card shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-transform" data-category="management">
+        <img src="/images/image5.png" alt="Project Management" class="w-full h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/e5e7eb/4b5563?text=Image+Unavailable';" />
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center justify-between text-xs text-lightMuted dark:text-darkMuted mb-2">
+            <span class="font-semibold">MANAGEMENT</span>
+            <span class="ml-auto">5 min read</span>
+          </div>
+          <h2 class="text-xl font-bold mb-2">Effective Project Management Methodologies</h2>
+          <p class="text-sm text-lightMuted dark:text-darkMuted flex-grow">A guide to popular project management methodologies, including Agile, Scrum, and Kanban, and how to choose the right one for your team and project goals.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-sm text-lightMuted dark:text-darkMuted">2023-09-28</span>
+            <button class="px-4 py-2 bg-accent text-white rounded-full text-sm font-semibold hover:bg-blue-600 transition">Read</button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Blog 6 -->
+      <a href="blog-6.html" class="card shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-transform" data-category="design">
+        <img src="/images/image6.png" alt="Color Theory" class="w-full h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/e5e7eb/4b5563?text=Image+Unavailable';" />
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center justify-between text-xs text-lightMuted dark:text-darkMuted mb-2">
+            <span class="font-semibold">DESIGN</span>
+            <span class="ml-auto">4 min read</span>
+          </div>
+          <h2 class="text-xl font-bold mb-2">A Designer's Guide to Color Theory</h2>
+          <p class="text-sm text-lightMuted dark:text-darkMuted flex-grow">Unlock the power of color in your designs. This guide covers the basics of color theory, from color wheels and harmonies to the psychology behind different hues.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-sm text-lightMuted dark:text-darkMuted">2023-09-22</span>
+            <button class="px-4 py-2 bg-accent text-white rounded-full text-sm font-semibold hover:bg-blue-600 transition">Read</button>
+          </div>
+        </div>
+      </a>
+    </section>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="py-6 mt-12 text-center text-sm text-lightMuted dark:text-darkMuted border-t dark:border-gray-700">
+    © <span id="year"></span> <a href="https://github.com/trishulogy" target="_blank" >Made by Tejashween Kumar</a>
+  </footer>
+
+  <!-- App.js -->
+  <script>
+    // Get all elements needed for filtering and dark mode
+    const searchInput = document.getElementById('global-search');
+    const categoryChips = document.getElementById('category-chips');
+    const blogCards = document.querySelectorAll('#blog-grid .card');
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    const summarizeButtons = document.querySelectorAll('.summarize-btn');
+
+    // Filter cards based on search and category
+    const filterCards = () => {
+      const searchTerm = searchInput.value.toLowerCase();
+      const activeCategory = categoryChips.querySelector('.bg-accent')?.dataset.category || 'all';
+
+      blogCards.forEach(card => {
+        const title = card.querySelector('h2').textContent.toLowerCase();
+        const category = card.dataset.category;
+        const matchesSearch = title.includes(searchTerm);
+        const matchesCategory = activeCategory === 'all' || category === activeCategory;
+
+        if (matchesSearch && matchesCategory) {
+          card.style.display = ''; // Show the card
+        } else {
+          card.style.display = 'none'; // Hide the card
+        }
+      });
+    };
+
+    // Event listeners
+    searchInput.addEventListener('input', filterCards);
+
+    categoryChips.addEventListener('click', (event) => {
+      if (event.target.tagName === 'BUTTON') {
+        categoryChips.querySelectorAll('button').forEach(btn => {
+          btn.classList.remove('bg-accent', 'text-white');
+          btn.classList.add('bg-gray-200', 'text-gray-700', 'dark:bg-gray-700', 'dark:text-gray-200', 'hover:bg-gray-300', 'dark:hover:bg-gray-600');
+        });
+
+        event.target.classList.add('bg-accent', 'text-white');
+        event.target.classList.remove('bg-gray-200', 'text-gray-700', 'dark:bg-gray-700', 'dark:text-gray-200', 'hover:bg-gray-300', 'dark:hover:bg-gray-600');
+        
+        filterCards();
+      }
+    });
+
+    darkModeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Set the current year in the footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

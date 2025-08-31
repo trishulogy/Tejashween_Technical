@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building Scalable Microservices with Node.js</title>
+
+  <!-- Google Fonts for a clean look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config with extended colors and dark mode setup
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkPrimary: '#1a1a1a',
+            darkSecondary: '#2a2a2a',
+            darkText: '#f5f5f5',
+            darkMuted: '#a0a0a0',
+            lightPrimary: '#f9fafb',
+            lightSecondary: '#ffffff',
+            lightText: '#1f2937',
+            lightMuted: '#6b7280',
+            accent: '#3b82f6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS for a professional look and feel -->
+  <style>
+    body {
+      transition: background-color 0.3s, color 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+    .dark body {
+      background-color: #0d0d0d;
+      color: #f5f5f5;
+    }
+    .text-lightMuted {
+      color: #6b7280;
+    }
+    .dark .text-lightMuted {
+      color: #a0a0a0;
+    }
+    .prose h1, .prose h2, .prose h3, .prose h4 {
+      color: inherit !important;
+    }
+    .prose p, .prose ul, .prose li {
+      color: inherit !important;
+    }
+  </style>
+</head>
+<body class="antialiased font-sans">
+  <!-- Navbar/Header -->
+  <header class="bg-white dark:bg-darkSecondary shadow-sm py-4">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold tracking-tight">Blog Project</a>
+      <div class="flex items-center space-x-4">
+        <button id="dark-mode-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-darkPrimary transition">
+          <i class="fas fa-moon text-gray-700 dark:text-gray-300"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="mx-auto max-w-[1200px] px-4 py-8">
+    <article class="bg-white dark:bg-darkSecondary p-8 rounded-xl shadow-lg">
+      <header class="mb-6">
+        <div class="flex items-center justify-between text-sm text-lightMuted dark:text-darkMuted mb-2">
+          <span>Oct 25, 2023</span>
+          <span class="ml-auto">8 min read</span>
+        </div>
+        <h1 class="text-4xl font-extrabold tracking-tight mb-4">Building Scalable Microservices with Node.js</h1>
+        <img src="/images/image1.png" alt="Building Scalable Microservices with Node.js" class="w-full h-96 object-cover rounded-lg" />
+      </header>
+
+      <div class="prose dark:prose-invert max-w-none">
+        <p>Microservices architecture has become a cornerstone of modern application development. By breaking down monolithic applications into smaller, independently deployable services, teams can achieve greater agility, resilience, and scalability. This article explores key strategies for building robust microservices using Node.js, a lightweight and efficient runtime ideal for I/O-heavy applications.</p>
+        
+        <h2>Key Principles</h2>
+        <ul>
+          <li><strong>Loose Coupling:</strong> Services should be independent and communicate via well-defined APIs.</li>
+          <li><strong>Decentralized Data Management:</strong> Each service manages its own data store, promoting autonomy.</li>
+          <li><strong>Resilience:</strong> Design for failure, using patterns like circuit breakers and retry mechanisms.</li>
+        </ul>
+        
+        <h2>Implementation with Node.js</h2>
+        <p>Node.js is a fantastic choice for microservices due to its event-driven, non-blocking nature. We can use frameworks like Express or Fastify to quickly build REST APIs. For inter-service communication, consider using message queues like RabbitMQ or Kafka, which handle asynchronous messaging and provide robust fault tolerance.</p>
+        
+        <h2>Deployment & Monitoring</h2>
+        <p>Containerization with Docker simplifies the packaging of services. Kubernetes is the de facto standard for orchestrating these containers, providing automated scaling, load balancing, and self-healing capabilities. For monitoring, tools like Prometheus and Grafana provide real-time metrics and visualizations of your service performance.</p>
+        
+        <p>This approach not only makes development more efficient but also ensures your application can grow and adapt to future demands.</p>
+      </div>
+    </article>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="py-6 mt-12 text-center text-sm text-lightMuted dark:text-darkMuted border-t dark:border-gray-700">
+    © <span id="year"></span> DevBlog • A Professional Portfolio Showcase
+  </footer>
+
+  <script>
+    // Set the current year in the footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dark Mode Toggle Logic
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Effective Project Management Methodologies</title>
+
+  <!-- Google Fonts for a clean look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config with extended colors and dark mode setup
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkPrimary: '#1a1a1a',
+            darkSecondary: '#2a2a2a',
+            darkText: '#f5f5f5',
+            darkMuted: '#a0a0a0',
+            lightPrimary: '#f9fafb',
+            lightSecondary: '#ffffff',
+            lightText: '#1f2937',
+            lightMuted: '#6b7280',
+            accent: '#3b82f6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS for a professional look and feel -->
+  <style>
+    body {
+      transition: background-color 0.3s, color 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+    .dark body {
+      background-color: #0d0d0d;
+      color: #f5f5f5;
+    }
+    .text-lightMuted {
+      color: #6b7280;
+    }
+    .dark .text-lightMuted {
+      color: #a0a0a0;
+    }
+    .prose h1, .prose h2, .prose h3, .prose h4 {
+      color: inherit !important;
+    }
+    .prose p, .prose ul, .prose li {
+      color: inherit !important;
+    }
+  </style>
+</head>
+<body class="antialiased font-sans">
+  <!-- Navbar/Header -->
+  <header class="bg-white dark:bg-darkSecondary shadow-sm py-4">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold tracking-tight">Blog Project</a>
+      <div class="flex items-center space-x-4">
+        <button id="dark-mode-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-darkPrimary transition">
+          <i class="fas fa-moon text-gray-700 dark:text-gray-300"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="mx-auto max-w-[1200px] px-4 py-8">
+    <article class="bg-white dark:bg-darkSecondary p-8 rounded-xl shadow-lg">
+      <header class="mb-6">
+        <div class="flex items-center justify-between text-sm text-lightMuted dark:text-darkMuted mb-2">
+          <span>Sep 28, 2023</span>
+          <span class="ml-auto">5 min read</span>
+        </div>
+        <h1 class="text-4xl font-extrabold tracking-tight mb-4">Effective Project Management Methodologies</h1>
+        <img src="/images/image5.png" alt="Effective Project Management Methodologies" class="w-full h-96 object-cover rounded-lg" />
+      </header>
+
+      <div class="prose dark:prose-invert max-w-none">
+        <p>Choosing the right project management methodology is crucial for a team's success. Different approaches suit different projects and team structures. Here is an overview of three popular methodologies.</p>
+        
+        <h2>Agile</h2>
+        <p>Agile is a flexible and iterative approach that focuses on continuous delivery and collaboration. It is ideal for projects where requirements are not fully known at the start and need to adapt to change.</p>
+        <ul>
+          <li><strong>Key Principles:</strong> Iterative development, user feedback, and constant improvement.</li>
+        </ul>
+        
+        <h2>Scrum</h2>
+        <p>Scrum is a specific framework within the Agile methodology. It uses a series of short development cycles called "sprints" to deliver work in small increments.</p>
+        <ul>
+          <li><strong>Roles:</strong> Product Owner, Scrum Master, Development Team.</li>
+          <li><strong>Artifacts:</strong> Product Backlog, Sprint Backlog, Increment.</li>
+          <li><strong>Events:</strong> Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective.</li>
+        </ul>
+        
+        <h2>Kanban</h2>
+        <p>Kanban is a visual system for managing work. It uses a Kanban board to visualize the workflow and limit the amount of work in progress, helping to optimize flow and efficiency.</p>
+        <ul>
+          <li><strong>Core Practices:</strong> Visualize the workflow, limit work in progress, manage flow, make policies explicit.</li>
+        </ul>
+        
+        <p>By understanding these methodologies, teams can select the best approach to deliver high-quality products efficiently.</p>
+      </div>
+    </article>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="py-6 mt-12 text-center text-sm text-lightMuted dark:text-darkMuted border-t dark:border-gray-700">
+    © <span id="year"></span> DevBlog • A Professional Portfolio Showcase
+  </footer>
+
+  <script>
+    // Set the current year in the footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dark Mode Toggle Logic
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>

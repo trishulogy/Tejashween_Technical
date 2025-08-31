@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Future of Cloud Computing</title>
+
+  <!-- Google Fonts for a clean look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config with extended colors and dark mode setup
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkPrimary: '#1a1a1a',
+            darkSecondary: '#2a2a2a',
+            darkText: '#f5f5f5',
+            darkMuted: '#a0a0a0',
+            lightPrimary: '#f9fafb',
+            lightSecondary: '#ffffff',
+            lightText: '#1f2937',
+            lightMuted: '#6b7280',
+            accent: '#3b82f6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS for a professional look and feel -->
+  <style>
+    body {
+      transition: background-color 0.3s, color 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+    .dark body {
+      background-color: #0d0d0d;
+      color: #f5f5f5;
+    }
+    .text-lightMuted {
+      color: #6b7280;
+    }
+    .dark .text-lightMuted {
+      color: #a0a0a0;
+    }
+    .prose h1, .prose h2, .prose h3, .prose h4 {
+      color: inherit !important;
+    }
+    .prose p, .prose ul, .prose li {
+      color: inherit !important;
+    }
+  </style>
+</head>
+<body class="antialiased font-sans">
+  <!-- Navbar/Header -->
+  <header class="bg-white dark:bg-darkSecondary shadow-sm py-4">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold tracking-tight">Blog Project</a>
+      <div class="flex items-center space-x-4">
+        <button id="dark-mode-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-darkPrimary transition">
+          <i class="fas fa-moon text-gray-700 dark:text-gray-300"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="mx-auto max-w-[1200px] px-4 py-8">
+    <article class="bg-white dark:bg-darkSecondary p-8 rounded-xl shadow-lg">
+      <header class="mb-6">
+        <div class="flex items-center justify-between text-sm text-lightMuted dark:text-darkMuted mb-2">
+          <span>Oct 10, 2023</span>
+          <span class="ml-auto">7 min read</span>
+        </div>
+        <h1 class="text-4xl font-extrabold tracking-tight mb-4">The Future of Cloud Computing</h1>
+        <img src="/images/image4.png" alt="The Future of Cloud Computing" class="w-full h-96 object-cover rounded-lg" />
+      </header>
+
+      <div class="prose dark:prose-invert max-w-none">
+        <p>Cloud computing continues to evolve at a rapid pace. While basic cloud services have become a standard part of business infrastructure, new trends are emerging that will shape the next generation of applications and services.</p>
+        
+        <h2>Key Trends</h2>
+        <ul>
+          <li><strong>Serverless Computing:</strong> This model abstracts away the server management, allowing developers to focus solely on code. Functions-as-a-Service (FaaS) like AWS Lambda and Google Cloud Functions enable highly scalable and cost-effective applications.</li>
+          <li><strong>Edge Computing:</strong> With the rise of IoT and real-time data processing, edge computing brings computation and data storage closer to the source, reducing latency and bandwidth usage.</li>
+          <li><strong>Multi-Cloud & Hybrid Cloud:</strong> Businesses are increasingly adopting strategies that utilize multiple cloud providers or a mix of on-premises and cloud infrastructure to avoid vendor lock-in and optimize for specific workloads.</li>
+        </ul>
+        
+        <h2>Security and Sustainability</h2>
+        <p>As cloud adoption grows, so does the focus on security and environmental sustainability. New tools are emerging to automate security posture management and ensure compliance. Additionally, cloud providers are investing heavily in renewable energy and more efficient data centers to reduce their carbon footprint.</p>
+        
+        <p>Cloud computing is no longer just about infrastructure; it's about enabling innovation and driving business transformation.</p>
+      </div>
+    </article>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="py-6 mt-12 text-center text-sm text-lightMuted dark:text-darkMuted border-t dark:border-gray-700">
+    © <span id="year"></span> DevBlog • A Professional Portfolio Showcase
+  </footer>
+
+  <script>
+    // Set the current year in the footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dark Mode Toggle Logic
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>
